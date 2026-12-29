@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Company</title>
+<meta name="claude:search" content="A live 3D portfolio website for a web design company. A laptop opens in the dark, turns as you scroll and plays six project websites on its screen, each in its own stage light. Screens then float in space to click, layers assemble into a finished site, and an enquiry form ends the page. Dark, cinematic look. Also called an interactive portfolio or scroll-driven 3D site.">
+<meta name="description" content="We design and build websites for shops, startups, charities and large companies.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to our work</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="load" aria-hidden="true"><i></i></div>
+
+<header>
+  <a class="brand" href="#home" data-company="name">Your Company</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a class="btn" href="#contact">Contact</a></nav>
+</header>
+
+<main>
+  <section id="home">
+    <img class="still" data-src="images/still-night.webp" alt="">
+    <div class="say">
+      <h1><span class="ln"><span>Websites that</span></span><span class="ln"><span>earn trust at</span></span><span class="ln"><span>first sight</span></span></h1>
+      <p>We design and build websites for shops, startups, charities and large companies.</p>
+      <div class="acts"><a class="btn" href="#work">See our work</a><a class="btn line" href="#contact">Talk to us</a></div>
+    </div>
+    <p class="hint">Scroll to turn the laptop</p>
+  </section>
+
+  <section id="work" aria-label="Our work">
+    <div class="pin">
+      <div id="panels"></div>
+      <div id="steps" role="group" aria-label="Choose a project"></div>
+    </div>
+  </section>
+
+  <section id="all">
+    <div class="pin">
+      <img class="still" data-src="images/still-floaty.webp" alt="">
+      <div class="say mid"><h2 class="up">Six projects, six kinds of business</h2><p id="pick" aria-live="polite">Point at a screen, then click to open it.</p></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="pin">
+      <div class="say">
+        <h2 class="up">How a website comes together</h2>
+        <ol id="layers">
+          <li><h3>Plan</h3><p>We agree what the site has to do, and for whom.</p></li>
+          <li><h3>Design</h3><p>You see the pages and try them before we build.</p></li>
+          <li><h3>Build</h3><p>Fast pages that work on every phone, laptop and browser.</p></li>
+          <li><h3>Launch and care</h3><p>We put it live, then look after updates and backups.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="say">
+      <h2 class="up">Tell us what your website has to do</h2>
+      <form id="enquiry">
+        <fieldset><legend>What do you need?</legend><div id="chips"></div></fieldset>
+        <label for="f-name">Your name<input id="f-name" type="text" autocomplete="name" required></label>
+        <label for="f-reach">Phone or email<input id="f-reach" type="text" required></label>
+        <label for="f-need">A few words about it<textarea id="f-need" rows="3"></textarea></label>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-note" role="status"></p>
+      </form>
+    </div>
+    <footer><span data-company="name">Your Company</span><span data-company="phone">[YOUR PHONE]</span><span data-company="email">[YOUR EMAIL]</span><span data-company="place">Ahmedabad, Gujarat, India</span></footer>
+  </section>
+</main>
+<noscript><p class="plain">This website uses JavaScript to show the projects in 3D. Please turn it on in your browser.</p></noscript>
+
+<script src="js/company.js"></script>
+<script src="js/projects.js"></script>
+<script>if (location.protocol === "file:") document.write('<script src="js/screens-offline.js"><\/script>')</script>
+<script src="js/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
